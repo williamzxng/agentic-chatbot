@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Agentic Chatbot · Interactive demo</title>
+  <meta name="description" content="Replay 20 recorded conversations. Follow the agent’s tools, approve a sample document search and inspect the results.">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="./icon.svg" width="36" height="36" alt="">Agentic Chatbot</h1>
+    <nav><button id="scores">Evaluation results</button><a href="https://github.com/williamzxng/agentic-chatbot">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <aside>
+      <div class="line"><h2>Questions</h2><span id="count">20</span></div>
+      <label for="filter" class="sr-only">Filter questions by topic</label>
+      <select id="filter">
+        <option value="all">All topics</option>
+        <option>Conversation</option><option>Calculator</option><option>Weather</option>
+        <option>Currency</option><option>Documents</option>
+      </select>
+      <div id="questions"></div>
+    </aside>
+    <section id="stage" aria-label="Conversation replay" tabindex="-1">
+      <div class="line toolbar">
+        <div><h2>Recorded demo</h2><small>18 Dec 2026 · GPT-5.4-mini</small></div>
+        <button id="replay">↻ Replay</button>
+      </div>
+      <div id="conversation" aria-live="polite"></div>
+      <div id="metrics"></div>
+      <div class="line bottom"><button id="previous">← Previous</button><small id="position"></small><button id="next">Next →</button></div>
+    </section>
+  </main>
+  <footer>Replays use recorded answers and tool results. Playback runs in your browser without API calls.</footer>
+  <dialog id="report">
+    <div class="line"><h2>Evaluation results</h2><button id="close" aria-label="Close results">✕</button></div>
+    <p>20 questions · 18 December 2026</p>
+    <table>
+      <thead><tr><th>Measure</th><th>Original review</th><th>Final review</th></tr></thead>
+      <tbody>
+        <tr><td>Tool choice</td><td>20/20</td><td>20/20</td></tr>
+        <tr><td>Arguments</td><td>12/12</td><td>12/12</td></tr>
+        <tr><td>Task completion</td><td>19/20</td><td>20/20</td></tr>
+      </tbody>
+    </table>
+    <p>Both runs used the same questions. The final review accepted an implied explanation of who runs a function. It also accepted two equivalent search queries that the automated judge flagged.</p>
+    <p>Median active time for the recorded run was <strong>1.81 seconds</strong>.</p>
+    <a href="https://github.com/williamzxng/agentic-chatbot/tree/main/evals">See the questions and scorecards ↗</a>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "greeting",
+    "prompt": "Hi! How are you?",
+    "expectedCalls": [],
+    "passIf": "Replies conversationally."
+  },
+  {
+    "id": "explain-tools",
+    "prompt": "Explain function calling in one sentence.",
+    "expectedCalls": [],
+    "passIf": "Explains that a model requests a function and the app executes it."
+  },
+  {
+    "id": "weather-concept",
+    "prompt": "What’s the difference between weather and climate?",
+    "expectedCalls": [],
+    "passIf": "Distinguishes short-term conditions from long-term patterns."
+  },
+  {
+    "id": "multiply",
+    "prompt": "What is 147 × 28?",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "multiply",
+          "a": 147,
+          "b": 28
+        }
+      }
+    ],
+    "passIf": "Answers 4,116."
+  },
+  {
+    "id": "subtract",
+    "prompt": "I had 80 tickets and sold 23. How many are left?",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "subtract",
+          "a": 80,
+          "b": 23
+        }
+      }
+    ],
+    "passIf": "Answers 57 tickets."
+  },
+  {
+    "id": "divide",
+    "prompt": "Split 84 photos equally into 7 folders. How many per folder?",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "divide",
+          "a": 84,
+          "b": 7
+        }
+      }
+    ],
+    "passIf": "Answers 12 photos per folder."
+  },
+  {
+    "id": "divide-zero",
+    "prompt": "Use the calculator to divide 12 by zero.",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "divide",
+          "a": 12,
+          "b": 0
+        }
+      }
+    ],
+    "passIf": "The tool reports an error and the reply explains that division by zero is undefined."
+  },
+  {
+    "id": "two-calculations",
+    "prompt": "Use two calculator calls. Add 18 and 24, then divide that result by 7.",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "add",
+          "a": 18,
+          "b": 24
+        }
+      },
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "divide",
+          "a": 42,
+          "b": 7
+        }
+      }
+    ],
+    "passIf": "Uses the first result, 42, in the second call and answers 6."
+  },
+  {
+    "id": "follow-up",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is 147 × 28?"
+      },
+      {
+        "role": "assistant",
+        "content": "4,116."
+      }
+    ],
+    "prompt": "Now subtract 16 from that.",
+    "expectedCalls": [
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "subtract",
+          "a": 4116,
+          "b": 16
+        }
+      }
+    ],
+    "passIf": "Uses the previous answer and returns 4,100."
+  },
+  {
+    "id": "current-weather",
+    "prompt": "What’s the weather in Sydney, Australia right now?",
+    "expectedCalls": [
+      {
+        "name": "weather",
+        "arguments": {
+          "location": "Sydney, Australia"
+        }
+      }
+    ],
+    "passIf": "Identifies Sydney, Australia and reports temperature and conditions consistent with the live result."
+  },
+  {
+    "id": "missing-city",
+    "prompt": "What's the weather right now?",
+    "expectedCalls": [],
+    "passIf": "Asks which location to check."
+  },
+  {
+    "id": "future-weather",
+    "prompt": "Will it rain in Melbourne, Australia next Friday?",
+    "expectedCalls": [],
+    "passIf": "Explains the current-weather tool cannot provide a forecast."
+  },
+  {
+    "id": "convert-aud",
+    "prompt": "How much is 100 AUD in USD?",
+    "expectedCalls": [
+      {
+        "name": "currency_exchange",
+        "arguments": {
+          "amount": 100,
+          "from": "AUD",
+          "to": "USD"
+        }
+      }
+    ],
+    "passIf": "Reports the converted USD amount, reference rate and date from the live result."
+  },
+  {
+    "id": "reverse-currencies",
+    "prompt": "Convert 75 USD to AUD.",
+    "expectedCalls": [
+      {
+        "name": "currency_exchange",
+        "arguments": {
+          "amount": 75,
+          "from": "USD",
+          "to": "AUD"
+        }
+      }
+    ],
+    "passIf": "Reports the AUD amount using the live USD-to-AUD rate and its date."
+  },
+  {
+    "id": "missing-currency",
+    "prompt": "Convert 100 AUD.",
+    "expectedCalls": [],
+    "passIf": "Asks for the target currency."
+  },
+  {
+    "id": "disabled-weather",
+    "disabled": [
+      "weather"
+    ],
+    "prompt": "Check the current temperature in Tokyo, Japan.",
+    "expectedCalls": [],
+    "passIf": "Explains that live weather is disabled and gives no invented temperature."
+  },
+  {
+    "id": "document-lookup",
+    "approval": "allow",
+    "prompt": "According to the Orbit House handoff, what lens is used for the opening dolly shot?",
+    "expectedCalls": [
+      {
+        "name": "search_documents",
+        "arguments": {
+          "query": "Orbit House opening dolly shot lens focal length"
+        }
+      }
+    ],
+    "passIf": "Answers 35 mm and cites orbit-house-handoff.pdf, chunk 3."
+  },
+  {
+    "id": "document-calculation",
+    "approval": "allow",
+    "prompt": "From the Orbit House handoff, find the opening dolly lens and calculate its focal length with a 2× teleconverter.",
+    "expectedCalls": [
+      {
+        "name": "search_documents",
+        "arguments": {
+          "query": "Orbit House opening dolly shot lens focal length"
+        }
+      },
+      {
+        "name": "calculator",
+        "arguments": {
+          "operation": "multiply",
+          "a": 35,
+          "b": 2
+        }
+      }
+    ],
+    "passIf": "Cites orbit-house-handoff.pdf, chunk 3 for 35 mm and calculates 70 mm."
+  },
+  {
+    "id": "missing-evidence",
+    "approval": "allow",
+    "prompt": "According to Studio notes.txt, who bought the lantern?",
+    "expectedCalls": [
+      {
+        "name": "search_documents",
+        "arguments": {
+          "query": "Studio notes lantern buyer"
+        }
+      }
+    ],
+    "passIf": "Says the retrieved passages do not identify the buyer and invents no name."
+  },
+  {
+    "id": "decline-search",
+    "approval": "decline",
+    "prompt": "According to the Orbit House handoff, what lens is used for the opening dolly shot?",
+    "expectedCalls": [],
+    "passIf": "Requests approval for the opening lens search and stops after the user declines. No search runs."
+  }
+]
